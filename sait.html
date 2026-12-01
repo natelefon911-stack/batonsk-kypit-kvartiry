@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<!-- file: index.html, target: любой браузер, без сборки, для GitHub Pages -->
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Овиро — объявление</title>
+<style>
+  :root{
+    --bg:#f2f3f5;
+    --panel:#ffffff;
+    --ink:#1c1e22;
+    --dim:#7b8089;
+    --line:#e4e6ea;
+    --brand:#00a06b;      /* овиро-зелёный, чтобы отличалось от синего авито */
+    --brand-ink:#007a52;
+    --accent:#ff5a5f;
+    --chip:#eef0f3;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:40px;
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* ===== top bar ===== */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{
+    max-width:1080px;margin:0 auto;padding:12px 20px;
+    display:flex;align-items:center;gap:20px;
+  }
+  .logo{
+    font-weight:800;font-size:24px;letter-spacing:-.03em;
+    color:var(--brand);display:flex;align-items:center;gap:8px;
+  }
+  .logo .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--accent);display:inline-block;
+    box-shadow:0 0 0 3px rgba(255,90,95,.15);
+  }
+  .search{
+    flex:1;min-width:0;display:flex;align-items:center;gap:10px;
+    background:var(--chip);border-radius:999px;padding:10px 18px;
+    color:var(--dim);
+  }
+  .search input{
+    border:0;outline:0;background:transparent;flex:1;
+    font:inherit;color:var(--ink);min-width:0;
+  }
+  .top-actions{display:flex;gap:10px}
+  .icon-btn{
+    width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:var(--panel);display:grid;place-items:center;cursor:pointer;
+    font-size:18px;transition:.15s;
+  }
+  .icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+
+  /* ===== layout ===== */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .crumbs{color:var(--dim);font-size:14px;padding:18px 0 10px;display:flex;gap:8px;flex-wrap:wrap}
+  .crumbs span{color:#c3c6cc}
+
+  .grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+    gap:24px;
+    align-items:start;
+    padding-top:6px;
+  }
+
+  /* ===== gallery ===== */
+  .gallery{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px;
+  }
+  .main-img{
+    position:relative;
+    width:100%;
+    aspect-ratio:4/3;
+    border-radius:10px;
+    overflow:hidden;
+    background:#dde0e4;
+    display:grid;
+    place-items:center;
+  }
+  .main-img img{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:44px;height:44px;border-radius:50%;
+    background:rgba(255,255,255,.9);border:0;cursor:pointer;
+    display:grid;place-items:center;font-size:22px;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);transition:.15s;
+  }
+  .nav:hover{background:#fff;transform:translateY(-50%) scale(1.05)}
+  .nav.prev{left:12px}
+  .nav.next{right:12px}
+  .counter{
+    position:absolute;bottom:12px;right:12px;
+    background:rgba(0,0,0,.6);color:#fff;font-size:13px;
+    padding:4px 12px;border-radius:999px;
+  }
+  .thumbs{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:8px;margin-top:12px;
+  }
+  .thumbs button{
+    aspect-ratio:1;border-radius:8px;overflow:hidden;
+    border:2px solid transparent;background:#dde0e4;cursor:pointer;padding:0;
+    transition:.15s;
+  }
+  .thumbs button.active{border-color:var(--brand)}
+  .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* ===== info side ===== */
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .price{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+  .title{font-size:22px;font-weight:700;line-height:1.25;margin-bottom:16px;letter-spacing:-.01em}
+  .meta{display:flex;gap:18px;color:var(--dim);font-size:14px;flex-wrap:wrap;margin-bottom:20px}
+  .meta b{color:var(--ink);font-weight:600}
+
+  .actions{display:flex;flex-direction:column;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 20px;border-radius:10px;font-weight:600;font-size:15px;
+    border:1px solid transparent;cursor:pointer;transition:.15s;font-family:inherit;
+  }
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.primary:hover{background:var(--brand-ink)}
+  .btn.ghost{background:var(--panel);border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .btn.copied{background:#e8f7ef;border-color:var(--brand);color:var(--brand-ink)}
+
+  .seller{
+    display:flex;align-items:center;gap:14px;
+    margin-top:22px;padding-top:22px;border-top:1px solid var(--line);
+  }
+  .avatar{
+    width:52px;height:52px;border-radius:50%;
+    background:linear-gradient(135deg,var(--brand),#0cd9a0);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px;
+    flex-shrink:0;
+  }
+  .seller .name{font-weight:700;font-size:16px}
+  .seller .sub{color:var(--dim);font-size:13px}
+  .stars{color:#ffb400;font-size:15px;letter-spacing:2px;margin-top:3px}
+
+  /* ===== description ===== */
+  .desc{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px;margin-top:24px;
+  }
+  .desc h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+  .desc p{color:#3a3d43;font-size:15px;line-height:1.65;white-space:pre-wrap}
+
+  /* ===== seller mini-page ===== */
+  .seller-page{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px;margin-top:24px;
+  }
+  .seller-page h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:18px}
+  .seller-hero{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .seller-hero .avatar{width:64px;height:64px;font-size:24px}
+  .seller-hero .name{font-size:20px;font-weight:800}
+  .seller-hero .stars{font-size:18px}
+  .seller-hero .since{color:var(--dim);font-size:13px;margin-top:2px}
+  .seller-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:20px}
+  .stat{background:var(--chip);border-radius:10px;padding:14px}
+  .stat .n{font-size:20px;font-weight:800}
+  .stat .l{color:var(--dim);font-size:13px}
+
+  /* ===== toast ===== */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(120%);
+    background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;
+    font-size:14px;font-weight:600;transition:.3s cubic-bezier(.2,.8,.2,1);
+    z-index:50;pointer-events:none;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:820px){
+    .grid{grid-template-columns:1fr}
+    .search{display:none}
+    .thumbs{grid-template-columns:repeat(6,1fr)}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+
+<!-- =======================
+     РЕДАКТИРУЙ ТОЛЬКО ЭТОТ БЛОК
+     ======================= -->
+<script>
+  const CONFIG = {
+    // 6 ссылок на картинки. Вставь прямые ссылки на медиа (https://...jpg/png/webp).
+    // Порядок = порядок в галерее. Можно оставить заглушки ниже.
+    images: [
+      "https://cdn.discordapp.com/attachments/1190313486492905685/1577295851376611338/IMG_20261201_150835_477.jpg?ex=6b100abb&is=6b0eb93b&hm=ec373eacfa73e6b184de5426abf188cb6664a993f23df18ce9c45c49649728ac&",
+      "https://cdn.discordapp.com/attachments/1190313486492905685/1577295829725745225/IMG_20261201_150835_461.jpg?ex=6b100ab6&is=6b0eb936&hm=3d06d95550a2fee4d8667728f0eccf88ee6f368064f6ccbf65d5639574c2e5ba&",
+      "https://cdn.discordapp.com/attachments/1190313486492905685/1577295851376611338/IMG_20261201_150835_477.jpg?ex=6b100abb&is=6b0eb93b&hm=ec373eacfa73e6b184de5426abf188cb6664a993f23df18ce9c45c49649728ac&",
+      "https://cdn.discordapp.com/attachments/1190313486492905685/1577295810499051560/IMG_20261201_150835_414.jpg?ex=6b100ab1&is=6b0eb931&hm=a5d8fcf9e17973595af76e624d9c2e5296987bf14da554db18ba755e4c477532&",
+      "https://cdn.discordapp.com/attachments/1190313486492905685/1577295824034201791/IMG_20261201_150835_462.jpg?ex=6b100ab5&is=6b0eb935&hm=3a086c936aac7c730c8a9bbdbd7622056d8a3a3a91e549658d7a3c5e9181a17e&",
+      "https://cdn.discordapp.com/attachments/1190313486492905685/1577295818493268019/IMG_20261201_150835_426.jpg?ex=6b100ab3&is=6b0eb933&hm=f2b43752af80073e142e974414b075a5f4af78154baceb68e196c912f3cf1743&"
+    ],
+    title: "КВАРТИРА В БАТОНСКЕ",            // название объявления
+    price: "120 000₽",            // цена
+    phone: "%%%ОШИБКА%%%",            // текст, который копирует кнопка
+    sellerName: "«ООО» Квартиры в Батонске✔️",       // имя продавца
+    description: "квартира в батонске",
+    // 5 звёзд рисуются автоматически, менять не нужно
+  };
+</script>
+
+<!-- ===== top bar ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top">овиро<span class="dot"></span></a>
+    <label class="search">
+      <span>🔍</span>
+      <input type="text" placeholder="Искать на овиро" aria-label="поиск">
+    </label>
+    <div class="top-actions">
+      <button class="icon-btn" title="Избранное">♡</button>
+      <button class="icon-btn" title="Профиль">👤</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="crumbs">
+    <a href="#top">овиро</a><span>›</span>
+    <a href="#top">Объявления</a><span>›</span>
+    <span id="crumbTitle">67</span>
+  </div>
+
+  <div class="grid">
+    <!-- галерея -->
+    <div class="gallery">
+      <div class="main-img">
+        <img id="mainImg" alt="фото объявления">
+        <button class="nav prev" id="prevBtn" aria-label="назад">‹</button>
+        <button class="nav next" id="nextBtn" aria-label="вперёд">›</button>
+        <div class="counter"><span id="cur">1</span> / <span id="total">6</span></div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <!-- панель справа -->
+    <div class="panel">
+      <div class="price" id="priceEl">120000</div>
+      <div class="title" id="titleEl">qwerty</div>
+      <div class="meta">
+        <span>👁 <b>1 337</b> просмотров</span>
+        <span>🕒 сегодня в 12:00</span>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="copyBtn">📋 Скопировать номер</button>
+        <button class="btn ghost">💬 Написать сообщение</button>
+      </div>
+
+      <div class="seller">
+        <div class="avatar" id="avatarInit">q</div>
+        <div>
+          <div class="name" id="sellerNameEl">«ООО» БАТОНСК квартиры</div>
+          <div class="sub">юр лицо</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- описание -->
+  <div class="desc">
+    <h2>Описание</h2>
+    <p id="descEl">квартира в батонске</p>
+  </div>
+
+  <!-- мини-страница продавца -->
+  <div class="seller-page">
+    <h2>Продавец</h2>
+    <div class="seller-hero">
+      <div class="avatar" id="avatarInit2">q</div>
+      <div>
+        <div class="name" id="sellerNameEl2">qwerty</div>
+        <div class="stars">★★★★★</div>
+        <div class="since">на овиро с 2004 года</div>
+      </div>
+    </div>
+    <div class="seller-stats">
+      <div class="stat"><div class="n">5,0</div><div class="l">рейтинг</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">объявление</div></div>
+      <div class="stat"><div class="n">12</div><div class="l">отзывов</div></div>
+      <div class="stat"><div class="n">быстро</div><div class="l">отвечает</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+(function(){
+  const C = CONFIG;
+  const N = C.images.length || 0;
+  let idx = 0;
+
+  const $ = s => document.querySelector(s);
+
+  // заполнить тексты
+  $('#titleEl').textContent = C.title;
+  $('#priceEl').textContent = C.price;
+  $('#crumbTitle').textContent = C.title;
+  $('#descEl').textContent = C.description;
+  $('#sellerNameEl').textContent = C.sellerName;
+  $('#sellerNameEl2').textContent = C.sellerName;
+  const initial = (C.sellerName || '?').trim().charAt(0).toUpperCase() || '?';
+  $('#avatarInit').textContent = initial;
+  $('#avatarInit2').textContent = initial;
+  document.title = C.title + ' — овиро';
+
+  // галерея
+  const main = $('#mainImg');
+  const thumbs = $('#thumbs');
+  const cur = $('#cur');
+  const total = $('#total');
+  total.textContent = N;
+
+  function render(){
+    if(!N){ main.alt='нет фото'; return; }
+    main.src = C.images[idx];
+    cur.textContent = idx + 1;
+    thumbs.querySelectorAll('button').forEach((b,i)=>{
+      b.classList.toggle('active', i === idx);
+    });
+  }
+  function go(step){
+    if(!N) return;
+    idx = (idx + step + N) % N;
+    render();
+  }
+
+  for(let i=0;i<N;i++){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label','фото '+(i+1));
+    const im = document.createElement('img');
+    im.src = C.images[i];
+    im.alt = 'миниатюра '+(i+1);
+    b.appendChild(im);
+    b.addEventListener('click', ()=>{ idx = i; render(); });
+    thumbs.appendChild(b);
+  }
+
+  $('#prevBtn').addEventListener('click', ()=>go(-1));
+  $('#nextBtn').addEventListener('click', ()=>go(1));
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'ArrowLeft') go(-1);
+    if(e.key === 'ArrowRight') go(1);
+  });
+  render();
+
+  // копировать номер
+  const toast = $('#toast');
+  let toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg || 'Скопировано';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toast.classList.remove('show'), 1800);
+  }
+  const copyBtn = $('#copyBtn');
+  copyBtn.addEventListener('click', async ()=>{
+    try{
+      await navigator.clipboard.writeText(C.phone);
+    }catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = C.phone;
+      ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); }catch(_){}
+      document.body.removeChild(ta);
+    }
+    copyBtn.classList.add('copied');
+    copyBtn.textContent = '✓ Номер скопирован';
+    showToast('Скопировано: ' + C.phone);
+    setTimeout(()=>{
+      copyBtn.classList.remove('copied');
+      copyBtn.textContent = '📋 Скопировать номер';
+    }, 1800);
+  });
+})();
+</script>
+</body>
+</html>
